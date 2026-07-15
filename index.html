@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="indigo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Meridian — Your day, beautifully organized</title>
+  <meta name="description" content="Meridian is a premium personal organizer: calendar, tasks, notes, habits, focus sessions and an AI assistant — all in one calm place.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%235B5BD6'/%3E%3Cpath d='M16 4 A 12 12 0 0 1 16 28' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='white'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <meta name="theme-color" content="#F6F5F1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101014" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Meridian">
+</head>
+<body>
+  <div id="app">
+    <!-- ============ SIDEBAR ============ -->
+    <aside id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30">
+            <circle cx="16" cy="16" r="14" fill="var(--accent)"/>
+            <path d="M16 4 A 12 12 0 0 1 16 28" fill="none" stroke="var(--accent-contrast)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="3.4" fill="var(--accent-contrast)"/>
+          </svg>
+        </div>
+        <div class="brand-word">
+          <span class="brand-name">Meridian</span>
+          <span class="brand-tag">organizer</span>
+        </div>
+        <button class="icon-btn sidebar-collapse" id="sidebar-toggle" title="Toggle sidebar (\\)" aria-label="Toggle sidebar"></button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Main navigation"></nav>
+
+      <div class="sidebar-section" id="sidebar-lists">
+        <div class="sidebar-section-head">
+          <span>Lists</span>
+          <button class="icon-btn tiny" id="add-list-btn" title="New list" aria-label="New list"></button>
+        </div>
+        <div class="sidebar-section-body" id="sidebar-lists-body"></div>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="sidebar-date" id="sidebar-date"></div>
+        <button class="sidebar-item" id="nav-settings" data-nav="settings">
+          <span class="si-icon" data-icon="settings"></span><span class="si-label">Settings</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <div id="main">
+      <header id="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu" id="mobile-menu-btn" aria-label="Menu"></button>
+          <h1 id="view-title">Today</h1>
+          <span id="view-subtitle" class="view-subtitle"></span>
+        </div>
+        <div class="topbar-actions">
+          <button class="topbar-search" id="open-palette" title="Search &amp; commands (Ctrl+K)">
+            <span class="ts-icon" data-icon="search"></span>
+            <span class="ts-label">Search…</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button class="btn btn-primary btn-quickadd" id="quick-add-btn" title="Quick add (N)">
+            <span data-icon="plus"></span><span class="qa-label">New</span>
+          </button>
+          <button class="icon-btn" id="notif-btn" title="Notifications" aria-label="Notifications">
+            <span data-icon="bell"></span>
+            <span class="notif-dot" id="notif-dot" hidden></span>
+          </button>
+          <button class="icon-btn" id="theme-btn" title="Toggle theme (Shift+D)" aria-label="Toggle theme"></button>
+          <button class="icon-btn ai-toggle" id="ai-btn" title="AI assistant (A)" aria-label="AI assistant">
+            <span data-icon="sparkle"></span>
+          </button>
+        </div>
+      </header>
+      <main id="view" tabindex="-1"></main>
+    </div>
+
+    <!-- ============ AI PANEL ============ -->
+    <aside id="ai-panel" aria-label="AI assistant" hidden>
+      <div class="ai-head">
+        <div class="ai-head-title">
+          <span class="ai-head-icon" data-icon="sparkle"></span>
+          <div>
+            <div class="ai-name">Assistant</div>
+            <div class="ai-status" id="ai-status">Local mode</div>
+          </div>
+        </div>
+        <div class="ai-head-actions">
+          <button class="icon-btn tiny" id="ai-clear" title="Clear conversation"></button>
+          <button class="icon-btn tiny" id="ai-close" title="Close"></button>
+        </div>
+      </div>
+      <div class="ai-body" id="ai-body"></div>
+      <div class="ai-suggest" id="ai-suggest"></div>
+      <form class="ai-inputrow" id="ai-form">
+        <textarea id="ai-input" rows="1" placeholder="Ask, plan, or add anything…" aria-label="Message the assistant"></textarea>
+        <button type="submit" class="btn btn-primary ai-send" id="ai-send" aria-label="Send">
+          <span data-icon="send"></span>
+        </button>
+      </form>
+    </aside>
+  </div>
+
+  <!-- overlays -->
+  <div id="toast-root" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <div id="palette-root"></div>
+  <div id="popover-root"></div>
+
+  <!-- scripts (classic, order matters) -->
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/suggestions.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/calendar.js"></script>
+  <script src="js/views/tasks.js"></script>
+  <script src="js/views/notes.js"></script>
+  <script src="js/views/habits.js"></script>
+  <script src="js/views/focus.js"></script>
+  <script src="js/views/review.js"></script>
+  <script src="js/views/settings.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

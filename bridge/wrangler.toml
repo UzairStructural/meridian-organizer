@@ -1,0 +1,16 @@
+name = "meridian-bridge"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Created by: wrangler kv namespace create MERIDIAN
+# then paste the returned id below.
+kv_namespaces = [
+  { binding = "MERIDIAN", id = "PASTE_YOUR_KV_NAMESPACE_ID_HERE" }
+]
+
+[vars]
+# Any current Claude model id. Haiku is cheapest/fastest for extraction.
+AI_MODEL = "claude-haiku-4-5-20251001"
+
+# Secret (do NOT put here) — set it once with:
+#   wrangler secret put ANTHROPIC_API_KEY

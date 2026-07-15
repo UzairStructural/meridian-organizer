@@ -1,0 +1,13 @@
+# Claude Code session artifacts
+.claude/
+
+# Node / wrangler
+node_modules/
+bridge/node_modules/
+bridge/.wrangler/
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
